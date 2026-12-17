@@ -1,0 +1,1106 @@
+
+	<html>
+	    <head>
+	        <meta charset="UTF-8">
+	        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	        <title>Жираф - Клуб любителей розыгрышей</title>
+	        <style>
+	pre { white-space: pre-wrap; word-wrap: break-word; }
+	.lazy { display: inline-block; min-width: 300px; }
+	@import url("https://pro.fontawesome.com/releases/v6.0.0-beta1/css/all.css");
+	* { margin:0; padding: 0; box-sizing: border-box; }
+	body { background-color: #edeef0; }
+	body.pre-check { display: none !important; }
+	.page { display: flex; flex-direction: column; justify-content: center; background-color: #edeef0; color: #404040; font-family: 'Dela Gothic One', cursive; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; font-size: 14px; }
+	.iconify { display: flex; flex-direction: column; color: rgb(113,170,235); font-size: 18px; justify-content: center; align-items: center; }
+	iconify-icon { display: inline-block; vertical-align: middle; }
+	a { display: flex; text-decoration: none; align-items: center; color: #46588d; }
+	a:visited { color: #acb5cc; }
+	.info_middle2 { display: flex; width: 100%; max-width: 600px; border-radius: 17px; margin-inline: auto; }
+	.info_middle-left2 { display: flex; flex-direction: column; width: 100%; max-width: 600px; padding: 13px; box-shadow: 5px 5px 10px rgba(0,0,0,0.3); background-image: linear-gradient(to bottom right, #f9fafc, #ffffff); border-radius: inherit; filter: drop-shadow(10px 10px 10px rgba(0, 0, 0, 0.25)); box-shadow: inset 2px 2px 2px white, inset -1px -1px 1px rgba(0, 0, 0, 0.25); }
+	.line1 { position: relative; margin-block: 15px; width: 100%; height: 1px; background-color: rgb(180, 180, 180); }
+	.profile_post_size { display: flex; align-items: center; }
+	.profile_post_size img { width: 40px; border-radius: 50px; }
+	.likes-contest .profile_post_pic img { border: 3px solid #4CAF50; box-shadow: 0 0 10px rgba(76, 175, 80, 0.6); }
+	.profile_post_pic a { display: flex; justify-content: center; text-align: center; height: 100%; font-size: 15px; color: red; }
+	.profile_post_name_status { margin-left: 8px; }
+	.profile_post_name_status p { font-size: 14px; color: #7f7f7f; }
+	.profile_post_name_status a { font-size: 14px; }
+	.profile_post_information img { width: 100%; border-radius: 12px; object-fit: contain; }
+	.post-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 1.6; color: #2c2c2c; text-align: left; word-wrap: break-word; font-weight: 400; letter-spacing: 0.2px; }
+	.profile_rating { display: flex; margin-top: 8px; justify-content: space-between; }
+	.profile_rating_left, .profile_rating_right { display: flex; }
+	.likes, .viewers { display: flex; padding-block: 5px; padding-inline: 8px; cursor: default; align-items: center; }
+	.likes p, .viewers p { margin-left: 4px; color: #828282; }
+	.limiter { max-height: 130px; overflow: hidden; position: relative; }
+	.limiter .bottom { position: absolute; bottom: 0; background: linear-gradient(to bottom, rgb(255 217 29 / 0%), rgb(255 255 255) 85%); width: 100%; height: 60px; opacity: 1; transition: 0.3s; }
+	[data-more-checker^="read-more"] { opacity: 0; position: absolute; }
+	[data-more-checker^="read-more"]:checked ~ .limiter { max-height: none; }
+	[data-more-checker^="read-more"]:checked ~ .limiter .bottom { opacity: 0; }
+	[data-more-checker^="read-more"] ~ .read-more-button:before { content: "Показать ещё..."; }
+	[data-more-checker^="read-more"]:checked ~ .read-more-button:before { content: "Свернуть"; }
+	.read-more-button { cursor: pointer; display: inline-block; color: #777; text-decoration: underline; }
+	.dropdown { position: relative; display: inline-block; text-align: right; }
+	.dropdown-content { display: none; position: absolute; z-index: 1; background-color: #ffffff; min-width: 160px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); padding: 12px 16px; text-align: right; right: 0; border-radius: 8px; }
+	.dropdown:hover .dropdown-content { display: block; }
+	.dropdown-content a { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+	.tooltipable::after { content: attr(data-tooltip); display: none; position: absolute; background-color: #ffffff; color: #828282; padding: 5px; border-radius: 4px; z-index: 1000; pointer-events: none; margin-top: 5px; }
+	.tooltipable:hover::after { display: block; }
+	.buttons { display: flex; flex-direction: column; margin-bottom: 20px; }
+	.btn { padding: 10px; border: none; cursor: pointer; width: 100%; margin-bottom: 10px; text-align: left; display: flex; justify-content: flex-start; align-items: center; background-color: #f0f0f0; color: #46588d; border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 14px; }
+	.btn iconify-icon { font-size: 20px; color: #46588d; margin-right: 8px; }
+	.btn.active { background-color: #4CAF50; color: white; }
+	.btn.active iconify-icon { color: white; }
+	@media (min-width: 600px) {
+		.buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+		.buttons .btn { margin-bottom: 0; }
+	}
+	.repost-filter-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
+	.repost-filter-btn { padding: 10px; border: none; cursor: pointer; width: 100%; text-align: center; display: flex; justify-content: center; align-items: center; background-color: #f0f0f0; color: #46588d; border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 14px; transition: background-color 0.2s, color 0.2s; }
+	.repost-filter-btn.active { background-color: #4CAF50; color: white; }
+	.repost-filter-btn .check-icon { margin-right: 8px; font-size: 16px; }
+	@media (min-width: 600px) {
+		.repost-filter-group { flex-direction: row; }
+		.repost-filter-btn { flex: 1; }
+	}
+	.reset-filters-btn { padding: 10px; border: none; cursor: pointer; width: 100%; margin-bottom: 10px; text-align: center; display: flex; justify-content: center; align-items: center; background-color: #e8e8ec; color: #3d4d7a; border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 14px; font-weight: 500; transition: background-color 0.2s; }
+	.reset-filters-btn:hover { background-color: #dcdce0; }
+	.reset-filters-btn iconify-icon { font-size: 18px; margin-right: 8px; color: #3d4d7a; }
+	.post { padding: 10px; margin-bottom: 10px; display: none; }
+	.post.show { display: flex; }
+	select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; background-color: #fff; }
+	#search-container { margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 17px; box-shadow: inset 2px 2px 2px white, inset -1px -1px 1px rgba(0, 0, 0, 0.25); }
+	#search-input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
+	#search-results { margin-top: 10px; color: #7f7f7f; font-size: 14px; }
+	.highlight { background-color: yellow; padding: 0 2px; }
+	#scroll-to-top { position: fixed; right: 20px; bottom: 20px; width: 50px; height: 50px; border-radius: 50%; background-color: #46588d; color: white; border: none; cursor: pointer; font-size: 24px; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); z-index: 1000; transition: opacity 0.3s, transform 0.3s; opacity: 0; transform: translateY(20px); }
+	#scroll-to-top.visible { display: flex; opacity: 1; transform: translateY(0); }
+	#scroll-to-top:hover { background-color: #3a4a78; }
+	</style>
+
+	        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	        <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+	        <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+	        <link rel="preconnect" href="https://fonts.googleapis.com">
+	        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	        <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Extra+Condensed:wght@1;200;400;800&display=swap" rel="stylesheet">
+
+	        <script>
+	function createErrorPage(message) {
+	    return `
+	        <!DOCTYPE html>
+	        <html>
+	        <head>
+	            <style>
+	                body { display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: Arial, sans-serif; background-color: #f8f9fa; color: #dc3545; }
+	                .error-container { text-align: center; padding: 20px; border: 2px solid #dc3545; border-radius: 10px; background-color: white; max-width: 80%; }
+	                h1 { font-size: 24px; margin-bottom: 10px; }
+	            </style>
+	        </head>
+	        <body>
+	            <div class="error-container">
+	                <h1>${message}</h1>
+	                <p>Пожалуйста, запросите новую ссылку</p>
+	            </div>
+	        </body>
+	        </html>
+	    `;
+	}
+
+	document.addEventListener('DOMContentLoaded', function() {
+	    const urlParams = new URLSearchParams(window.location.search);
+	    const trustedParam = urlParams.get('t');
+
+	    if (trustedParam !== '1') {
+	        document.write(createErrorPage('Ошибка загрузки.'));
+	        document.close();
+	        return; 
+	    } else {
+	        document.body.classList.remove('pre-check');
+	    }
+	});
+	</script>
+	    </head>
+
+	    <body class="pre-check">
+	        <div class="page">
+	            <br>
+	            <div class="info_middle2" style="--accent-color: #D00903">
+	                <div class="info_middle-left2">
+	                    <br>
+	                    <p>Тип конкурса:</p>
+	                    <br>
+	                    <div class="repost-filter-group">
+	                        <button class="repost-filter-btn active" data-repost-filter="all">
+	                            <span class="check-icon">☑</span>
+	                            Показать все
+	                        </button>
+	                        <button class="repost-filter-btn" data-repost-filter="no">
+	                            <span class="check-icon">☐</span>
+	                            Без репоста
+	                        </button>
+	                        <button class="repost-filter-btn" data-repost-filter="yes">
+	                            <span class="check-icon">☐</span>
+	                            С репостами
+	                        </button>
+	                    </div>
+	                    <button class="reset-filters-btn" id="reset-filters-btn">
+	                        <iconify-icon icon="ph:x-circle"></iconify-icon>
+	                        Сбросить все фильтры
+	                    </button>
+	                    <br>
+	                    <p>Выберите тематики, которые вас интересуют:</p>
+	                    <br>
+	                    <div class="buttons">
+	                        <button class="btn" data-filter="theme_ozon_wb_зя">
+	        <iconify-icon icon="ph:shopping-bag"></iconify-icon>
+	        Ozon/WB/ЗЯ (1)
+	    </button>
+<button class="btn" data-filter="theme_книги">
+	        <iconify-icon icon="ph:book-open"></iconify-icon>
+	        Книги (1)
+	    </button>
+<button class="btn" data-filter="theme_деньги_и_сертификаты">
+	        <iconify-icon icon="ph:currency-rub"></iconify-icon>
+	        Деньги и сертификаты (2)
+	    </button>
+<button class="btn" data-filter="theme_услуги_и_скидки">
+	        <iconify-icon icon="ph:percent"></iconify-icon>
+	        Услуги и скидки (3)
+	    </button>
+<button class="btn" data-filter="theme_другое">
+	        <iconify-icon icon="ph:dots-three"></iconify-icon>
+	        Другое (1)
+	    </button>
+
+	                    </div>
+	                    <br>
+	                    <p>Выберите город:</p>
+	                    <br>
+	                    <select name="cities" id="city-select">
+	                        <option class="btn" data-filter="city_all">Все города</option>
+<option class="btn" data-filter="city_белый">белый</option>
+<option class="btn" data-filter="city_брянск">брянск</option>
+<option class="btn" data-filter="city_краснодар">краснодар</option>
+<option class="btn" data-filter="city_орехово_зуево">орехово-зуево</option>
+<option class="btn" data-filter="city_снежное">снежное</option>
+<option class="btn" data-filter="city_томск">томск</option>
+
+	                    </select>
+	                    <br>
+	                </div>
+	            </div>
+	            <br>
+	            <div class="info_middle2" style="--accent-color: #D00903">
+	                <div class="info_middle-left2">
+	                    <div id="search-container">
+	                        <input type="text" id="search-input" placeholder="Поиск по тексту в постах...">
+	                        <div id="search-results"></div>
+	                    </div>
+	                </div>
+	            </div>
+	            <br>
+	            <div class="posts">
+	
+	    <div class="post theme_другое city_краснодар " >
+	        <div class="info_middle2" style="--accent-color: #D00903">
+	            <div class="info_middle-left2">
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="tooltipable" data-tooltip="Порядковый номер конкурса">
+	                            <div class="likes">
+	                                <span class="iconify" data-icon="tabler:number" style="color: #2f2f2f;"></span>
+	                                <p>1 </p>
+	                            </div>
+	                        </div>
+	                        <div class="tooltipable" data-tooltip="Тематика конкурса">
+	                            <div class="likes">
+	                                <span class="iconify" data-icon="tabler:category" style="color: #2f2f2f;"></span>
+	                                <p>Другое</p>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="tooltipable" data-tooltip="География">
+	                            <div class="viewers">
+	                                <span class="iconify" data-icon="ph:city" style="color: #2f2f2f;"></span>
+	                                <p style="color: #7f7f7f;">краснодар</p>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+	                <div class="line1"></div>
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="profile_post_size">
+	                            <div class="profile_post_pic">
+	                                <a href="https://vk.com/wall-214073866_159555" target="_blank">
+										<img src="https://sun9-39.vkuserphoto.ru/s/v1/ig2/LC9cj6EVSAbzPVv-gYY6T-Of3FuYzyYwvLAL46WrUuhR-aJI1f8ePrK7YQXl4mlY2Nmst1Min07JVzWdqbl8MmBFZ_c7wQ.jpg?quality=95&crop=16,279,1907,1907&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440&ava=1&cs=50x50" alt="Avatar" loading="lazy">
+									</a>
+	                            </div>
+	                            <div class="profile_post_name_status">
+	                                <a href="https://vk.com/wall-214073866_159555" target="_blank">Книганутая / наталья абушаева</a>
+	                                <a style="color: #7f7f7f; display: block; margin-top: 4px;" href="https://vk.com/wall-214073866_159555" target="_blank">Создан: 2026-12-18 | Итог: 2026-12-25</a>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="dropdown">
+	                            <div class="viewers">
+	                                <span class="iconify" data-icon="ic:baseline-density-small" style="color: #2f2f2f;"></span>
+	                                <p>0</p>
+	                            </div>
+	                            <div class="dropdown-content">
+	                                <span style="color:#7f7f7f">Нет похожих</span>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>        
+	                <br>
+	                <div class="profile_post_information">
+	                    <div class="block">
+	                        <input type="checkbox" id="-214073866_159555" data-more-checker="read-more" />
+	                        <div class="limiter">
+	                            <p class="post-text"><b>🎁 Призы:</b><br>• рандомные подарки<br><br>☃🌨️❄Дарим рандомные подарки для любителей чтения ❄🌨☃️<br><br>❄ 3 счастливчика ❄ <br><br>☃️Как принять участие: <br><br>❄ быть участниками [club214073866 Книганутая / Наталья Абушаева], [club211395009 Книжная Таверна &quot;Зеленый фонарь&quot; vs &quot;ШуШи&quot;]  и всех соавторов поста, <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">поставить лайк на этот пост и написать &quot;участвую&quot;;</mark><br><mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">❄ поставить лайки на другие посты и написать &quot;лайки&quot;; </mark><br><mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">❄ за репост поста на личную страницу написать &quot;репост&quot; и ссылку на репост. Репост не удалять до итогов;</mark><br><mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">❄ напишите ваш любимый фильм/мультфильм на Новый год;</mark><br><mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">❄ опубликовать пост в истории и приложить скриншот;</mark><br><mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">❄ напишите ваше любимое блюдо на Новый год;</mark> <br><mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">❄ напишите подарок, который хотите получить на Новый год🎊🎉 </mark><br><br>☃️ От каждого участника может быть любое количество комментариев. <br><br>🎁 Счастливчиков определит книганутый ёжик 25 декабря после 20:00 по московскому времени. В случае технических сбоев итоги будут подведены позже. <br><br>Ложные и нулевые аккаунты к подарку не допускаются. Если у вас закрытый аккаунт, сообщите организатору в лс. Участие могут принимать лица, достигшие возраста 18+.<br><br>☃️ Счастливчик обязан обратиться за подарком в течение одного дня с момента подведения итогов. Если нет, то будем считать, что подарок не нужен. Итоги подводятся в комментариях. После раздачи призов пост аннулируется. <br><br>👉️ ВНИМАНИЕ 👈 Принимают участие только добросовестные участники. Тот кто отписывается и снимает лайки автоматически больше не принимает участие в этом дарении и последующих дарениях подарков.<br><br>Ни пуха и новогоднего настроения! Ведь скоро праздники ❄🌨☃️<br><br>#подарки #розыгрыш</p>
+	                        </div>    
+	                        <div class="bottom"></div>
+	                        <label for="-214073866_159555" class="read-more-button"></label>
+	                    </div>
+	                    <br>
+						<img data-src="https://sun9-8.vkuserphoto.ru/s/v1/ig2/Uc_Nw1lop3GAw1HkAN_jlGRnuNiGMT98AR_lNtBuLIVmE-fBE-pdfd9_n4BxBMAB8YNL4IKO0fsknZ45hKTZsKByOME2Wg.jpg?quality=95&crop=0,0,1914,2560&as=32x43,48x64,72x96,108x144,160x214,240x321,360x481,480x642,540x722,640x856,720x963,1080x1445,1280x1712,1440x1926,1914x2560&from=bu" 
+							 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" 
+							 width="400" 
+							 alt="" 
+							 class="lazy" 
+							 loading="lazy" 
+							 onerror="this.style.display='none'">
+     	            </div>
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="likes"><span class="iconify" data-icon="ph:heart-fill" style="color: #828282;"></span><p>19</p></div>
+	                        <div class="likes"><span class="iconify" data-icon="ph:share-fat-fill" style="color: #828282;"></span><p>3</p></div> 
+	                        <div class="likes"><span class="iconify" data-icon="ph:chat-dots-bold" style="color: #828282;"></span><p>21</p></div> 
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="viewers"><span class="iconify" data-icon="ion:eye-sharp" style="color: #828282;"></span><p>124</p></div>
+	                    </div>
+	                </div>
+	            </div>
+	        </div>
+	        <br>
+	    </div>
+	    
+	    <div class="post theme_услуги_и_скидки city_брянск " >
+	        <div class="info_middle2" style="--accent-color: #D00903">
+	            <div class="info_middle-left2">
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="tooltipable" data-tooltip="Порядковый номер конкурса">
+	                            <div class="likes">
+	                                <span class="iconify" data-icon="tabler:number" style="color: #2f2f2f;"></span>
+	                                <p>2 </p>
+	                            </div>
+	                        </div>
+	                        <div class="tooltipable" data-tooltip="Тематика конкурса">
+	                            <div class="likes">
+	                                <span class="iconify" data-icon="tabler:category" style="color: #2f2f2f;"></span>
+	                                <p>Услуги и скидки</p>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="tooltipable" data-tooltip="География">
+	                            <div class="viewers">
+	                                <span class="iconify" data-icon="ph:city" style="color: #2f2f2f;"></span>
+	                                <p style="color: #7f7f7f;">брянск</p>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+	                <div class="line1"></div>
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="profile_post_size">
+	                            <div class="profile_post_pic">
+	                                <a href="https://vk.com/wall-224539406_12" target="_blank">
+										<img src="https://sun9-68.vkuserphoto.ru/s/v1/ig2/PQTyHBGSc0JRBnW8uJGfJh4zQAIOZCD9b_6TYJmn1X_ULshH3wOT51PYQjqv_2FrvWAs1mNesu3tfphYfOfBElIG.jpg?as=50x50%2C32x32%2C48x48&crop=81%2C81%2C863%2C863&quality=95" alt="Avatar" loading="lazy">
+									</a>
+	                            </div>
+	                            <div class="profile_post_name_status">
+	                                <a href="https://vk.com/wall-224539406_12" target="_blank">Прайд тренажерный зал</a>
+	                                <a style="color: #7f7f7f; display: block; margin-top: 4px;" href="https://vk.com/wall-224539406_12" target="_blank">Создан: 2026-12-18 | Итог: 2026-12-28</a>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="dropdown">
+	                            <div class="viewers">
+	                                <span class="iconify" data-icon="ic:baseline-density-small" style="color: #2f2f2f;"></span>
+	                                <p>0</p>
+	                            </div>
+	                            <div class="dropdown-content">
+	                                <span style="color:#7f7f7f">Нет похожих</span>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>        
+	                <br>
+	                <div class="profile_post_information">
+	                    <div class="block">
+	                        <input type="checkbox" id="-224539406_12" data-more-checker="read-more" />
+	                        <div class="limiter">
+	                            <p class="post-text"><b>🎁 Призы:</b><br>• Подарочный бокс 1<br>• фотосессия в студии (экспресс-съемка 20 минут)<br>• макияж<br>• классический массаж шейно-воротниковой зоны<br>• новогодняя цветочная композиция<br>• новогодняя игрушка<br>• Подарочный бокс 2<br>• наращивание ресниц 1-2D<br>• комбинированный маникюр: укрепление гелем + покрытие<br>• скидка 1500 руб. на окрашивание или ботокс<br>• комплекс по оформлению бровей (коррекция воском, окрашивание, уход)<br>• Подарочный бокс 3<br>• 4 персональные тренировки<br>• LPG массаж 25 минут<br>• букет из рафаэлло<br>• лазерная эпиляция любых трех зон<br>• Подарочный бокс 4<br>• массаж горячими камнями<br>• зефир ручной работы<br><br>БОЛЬШОЙ НОВОГОДНИЙ РОЗЫГРЫШ - 4 ПОБЕДИТЕЛЕЙ!<br><br>Новый год - время подарков и приятных сюрпризов! Мы объединились с нашими партнёрами, чтобы порадовать вас и подарить ещё больше ярких впечатлений.<br><br>С 18 по 28 декабря разыгрываем:<br><br>Подарочный бокс 1<br>🎁Фотосессия в студии (экспресс-съемка 20 минут) от [club230624878  Ольги Нехаевич] <br>🎁макияж от [id509892467 МадиныГореловой] <br>🎁Классический массаж шейно-воротниковой зоны от [id732875838 Марины Родиной] <br>🎁новогодняя цветочная композиция от [id1086650318 Royal Flowers] <br>🎁новогодняя игрушка от [club232014789 JAGODA brand] <br><br>Подарочный бокс 2<br>🎁Наращивание ресниц 1-2D от  [id863199436 Дарьи Годовиковой] <br>🎁Комбинированный маникюр: укрепление гелем + покрытие от [id827252361 Елизаветы Дегтевой ] <br>🎁скидка 1 500 руб. на окрашивание или ботокс от [id91214027 Алины Богомаз] <br>🎁полноценный комплекс по оформлению бровей (коррекция воском, окрашивание, уход) от [id544314973 Валерии Подлегаевой] <br>🎁новогодняя игрушка от Jagoda brand <br><br>Подарочный бокс 3<br>🎁4 персональные тренировки от [id75031407 Леонида Кудрявцева] <br>🎁LPG массаж 25 минут от [club240204847 Юлии Зеленковой] <br>🎁букет из рафаэлло от [club235423784 Елены Лисеевой] <br>🎁Лазерная эпиляция любых трех зон от [id773564471 Аланы Гулидовой] <br>🎁новогодняя игрушка от Jagoda brand <br><br>Подарочный бокс 4<br>🎁4 персональные тренировки от [club224539406 Светланы Понкратовой] <br>🎁массаж горячими камнями от [club219843213 Дарьи Громовой] <br>🎁зефир ручной работы от [id66110809 Елены Супрун] <br>🎁новогодняя цветочная композиция от салона цветов [id139852185 Азалия] <br>🎁новогодняя игрушка от Jagoda brand <br><br>Для участия в розыгрыше нужно:<br>1. <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">Быть подписчиками всех организаторов розыгрыша, перечисленных выше.</mark> <br>2. <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">Сделать репост этого поста к себе на стену.</mark> <br>3. <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">Написать в комментариях «жду новогоднее чудо» и отметить своего друга/подругу.</mark> 🎄🎅⛄️<br><br>❗️Победителей определим 28.12.2026 при помощи рандомайзера.<br>❗️Профиль должен быть живым и открытым в день подведения итогов (аккаунты только для розыгрышей к участию не допускаются)<br><br>С наступающим 2027 годом вас!🎄❄️<br><br>P.S. Подарками можно воспользоваться до 01.02.2027🎄<br><br>Услугу/подарок нельзя обменять на денежный эквивалент, а также передавать частями.<br><br>Всем удачи! ❤️</p>
+	                        </div>    
+	                        <div class="bottom"></div>
+	                        <label for="-224539406_12" class="read-more-button"></label>
+	                    </div>
+	                    <br>
+						<img data-src="https://sun9-48.vkuserphoto.ru/s/v1/ig2/HdroE1vUk-oJxiJZFSom5i5zGKzU7TF8InrrKPADppmVd4k16-vHV8CIQHqFhSOJ9HXfV4qngBdtHGxg21FnthIi.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1254x1254&from=bu" 
+							 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" 
+							 width="400" 
+							 alt="" 
+							 class="lazy" 
+							 loading="lazy" 
+							 onerror="this.style.display='none'">
+     	            </div>
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="likes"><span class="iconify" data-icon="ph:heart-fill" style="color: #828282;"></span><p>11</p></div>
+	                        <div class="likes"><span class="iconify" data-icon="ph:share-fat-fill" style="color: #828282;"></span><p>6</p></div> 
+	                        <div class="likes"><span class="iconify" data-icon="ph:chat-dots-bold" style="color: #828282;"></span><p>2</p></div> 
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="viewers"><span class="iconify" data-icon="ion:eye-sharp" style="color: #828282;"></span><p>470</p></div>
+	                    </div>
+	                </div>
+	            </div>
+	        </div>
+	        <br>
+	    </div>
+	    
+	    <div class="post theme_ozon_wb_зя city_снежное " >
+	        <div class="info_middle2" style="--accent-color: #D00903">
+	            <div class="info_middle-left2">
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="tooltipable" data-tooltip="Порядковый номер конкурса">
+	                            <div class="likes">
+	                                <span class="iconify" data-icon="tabler:number" style="color: #2f2f2f;"></span>
+	                                <p>3 </p>
+	                            </div>
+	                        </div>
+	                        <div class="tooltipable" data-tooltip="Тематика конкурса">
+	                            <div class="likes">
+	                                <span class="iconify" data-icon="tabler:category" style="color: #2f2f2f;"></span>
+	                                <p>Ozon/WB/ЗЯ</p>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="tooltipable" data-tooltip="География">
+	                            <div class="viewers">
+	                                <span class="iconify" data-icon="ph:city" style="color: #2f2f2f;"></span>
+	                                <p style="color: #7f7f7f;">снежное</p>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+	                <div class="line1"></div>
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="profile_post_size">
+	                            <div class="profile_post_pic">
+	                                <a href="https://vk.com/wall-223786383_283028" target="_blank">
+										<img src="https://sun9-40.vkuserphoto.ru/s/v1/ig2/zEpICjxUgFUwTVxRtGvc06VqOtFApTMQXF0OCqY8IS0rm8pL8Vwf2OmBBSD0KZNatIuYOcibbiUXDTBPXPhVQ_T3leON5g.jpg?quality=95&crop=41,124,563,563&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540&ava=1&cs=50x50" alt="Avatar" loading="lazy">
+									</a>
+	                            </div>
+	                            <div class="profile_post_name_status">
+	                                <a href="https://vk.com/wall-223786383_283028" target="_blank">Миры фэнтези натальи дорофеевой</a>
+	                                <a style="color: #7f7f7f; display: block; margin-top: 4px;" href="https://vk.com/wall-223786383_283028" target="_blank">Создан: 2026-12-18 | Итог: 2026-12-19</a>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="dropdown">
+	                            <div class="viewers">
+	                                <span class="iconify" data-icon="ic:baseline-density-small" style="color: #2f2f2f;"></span>
+	                                <p>0</p>
+	                            </div>
+	                            <div class="dropdown-content">
+	                                <span style="color:#7f7f7f">Нет похожих</span>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>        
+	                <br>
+	                <div class="profile_post_information">
+	                    <div class="block">
+	                        <input type="checkbox" id="-223786383_283028" data-more-checker="read-more" />
+	                        <div class="limiter">
+	                            <p class="post-text"><b>🎁 Призы:</b><br>• Сертификат WB номиналом 500 рублей<br>• Промокод на книгу автора по выбору победителя<br><br>У Анастасии Максименко вышла новинка &quot;Обхитрить драконов в Академии Мерзавцев!&quot; vk.cc/d52WEA <br> <br>Меня, бракованную наследницу огненного рода, решили выгодно сбыть замуж за властного снежного дракона. Не желая становиться его женой, я сбежала в самую скандальную академию империи, где под маской скучной заучки надеялась затеряться среди отборных мерзавцев. И всё бы ничего, если бы новым ректором не стал мой несостоявшийся жених! Теперь ледяной лорд разыскивает беглую невесту с помощью запретного ритуала, а его побратим и мой ненавистный сокурсник вдруг начинают проявлять ко мне слишком подозрительный интерес. Я собиралась обвести их всех вокруг пальца и при первой же возможности снова податься в бега… Вот только что-то определенно пошло не по плану!<br> <br>‼В честь выхода новинки разыгрывается‼ <br>1. Сертификат WB номиналом 500 рублей <br>2. Промокод на книгу автора по выбору победителя (из имеющихся в наличии)<br> <br>💥Для участия в розыгрыше необходимо:💥 <br>1 <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">- Быть участником группы</mark> <br>2 <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">- Сделать репост этой записи (он должен быть не ниже 10 сообщения на странице, а стена должна быть открытой)</mark> <br>3 - Подписаться на автора Анастасия Максименко на ЛитНете https://litnet.com/ru/anastasiya-maksimenko-u1794857 и ЛитГороде https://litgorod.ru/profile/151632/books<br>4 <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">- Добавить в библиотеку книгу &quot;Обхитрить драконов в Академии Мерзавцев!&quot; на ЛитНете vk.cc/d52WEA и ЛитГороде</mark> vk.cc/d52WIb<br>5 <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">- Поставить лайк и сделать репост книги себе на страницу (после нажатия лайка нужно дождаться появления окошка, которым предлагают поделиться в своей соц. сети, и поделиться на своей странице).</mark> <br>6 <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">- Написать в комментариях &quot;Участвую&quot; и свой ник на ЛитНете и ЛитГороде</mark><br>7 <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">- Оставить под книгой комментарий по сюжету размером не менее 100 знаков на обоих</mark> порталах<br>Победители будут выбраны с помощью рандомайзера. <br> <br>*Окончание приема заявок 19 декабря 23:00 <br>** Если не получается сделать репост, можно сделать на своей странице пост со ссылкой на книгу <br>*** Активность под постом в рейтинге не учитывается</p>
+	                        </div>    
+	                        <div class="bottom"></div>
+	                        <label for="-223786383_283028" class="read-more-button"></label>
+	                    </div>
+	                    <br>
+						<img data-src="https://sun9-61.vkuserphoto.ru/s/v1/ig2/Viky4_KykW7Al06D4seQcS89A51aztMXsPriGhiOxH3oKsn6lwXZgRV6oCaLbwn788VYrS0JygA-VVytcyyUZgjJ.jpg?quality=95&crop=0,0,1100,1600&as=32x47,48x70,72x105,108x157,160x233,240x349,360x524,480x698,540x785,640x931,720x1047,1080x1571,1100x1600&from=bu" 
+							 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" 
+							 width="400" 
+							 alt="" 
+							 class="lazy" 
+							 loading="lazy" 
+							 onerror="this.style.display='none'">
+     	            </div>
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="likes"><span class="iconify" data-icon="ph:heart-fill" style="color: #828282;"></span><p>7</p></div>
+	                        <div class="likes"><span class="iconify" data-icon="ph:share-fat-fill" style="color: #828282;"></span><p>1</p></div> 
+	                        <div class="likes"><span class="iconify" data-icon="ph:chat-dots-bold" style="color: #828282;"></span><p>3</p></div> 
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="viewers"><span class="iconify" data-icon="ion:eye-sharp" style="color: #828282;"></span><p>50</p></div>
+	                    </div>
+	                </div>
+	            </div>
+	        </div>
+	        <br>
+	    </div>
+	    
+	    <div class="post theme_деньги_и_сертификаты  " >
+	        <div class="info_middle2" style="--accent-color: #D00903">
+	            <div class="info_middle-left2">
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="tooltipable" data-tooltip="Порядковый номер конкурса">
+	                            <div class="likes">
+	                                <span class="iconify" data-icon="tabler:number" style="color: #2f2f2f;"></span>
+	                                <p>4 </p>
+	                            </div>
+	                        </div>
+	                        <div class="tooltipable" data-tooltip="Тематика конкурса">
+	                            <div class="likes">
+	                                <span class="iconify" data-icon="tabler:category" style="color: #2f2f2f;"></span>
+	                                <p>Деньги и сертификаты</p>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="tooltipable" data-tooltip="География">
+	                            <div class="viewers">
+	                                <span class="iconify" data-icon="ph:city" style="color: #2f2f2f;"></span>
+	                                <p style="color: #7f7f7f;"></p>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+	                <div class="line1"></div>
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="profile_post_size">
+	                            <div class="profile_post_pic">
+	                                <a href="https://vk.com/wall-120926978_1868" target="_blank">
+										<img src="https://sun9-8.vkuserphoto.ru/s/v1/ig2/jPKCeP6Pc44t_6cy4hF3cWMbXlsuFFzvuMwzl1ZnVcz6QgI4cwkzBy7F2nUXsFzG9DE6rX5omrtw4q828NrZGXGY.jpg?quality=95&crop=0,68,960,960&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720&ava=1&cs=50x50" alt="Avatar" loading="lazy">
+									</a>
+	                            </div>
+	                            <div class="profile_post_name_status">
+	                                <a href="https://vk.com/wall-120926978_1868" target="_blank">Мультируль накладки nakladon26</a>
+	                                <a style="color: #7f7f7f; display: block; margin-top: 4px;" href="https://vk.com/wall-120926978_1868" target="_blank">Создан: 2026-12-18 | Итог: 2027-01-02</a>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="dropdown">
+	                            <div class="viewers">
+	                                <span class="iconify" data-icon="ic:baseline-density-small" style="color: #2f2f2f;"></span>
+	                                <p>0</p>
+	                            </div>
+	                            <div class="dropdown-content">
+	                                <span style="color:#7f7f7f">Нет похожих</span>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>        
+	                <br>
+	                <div class="profile_post_information">
+	                    <div class="block">
+	                        <input type="checkbox" id="-120926978_1868" data-more-checker="read-more" />
+	                        <div class="limiter">
+	                            <p class="post-text"><b>🎁 Призы:</b><br>• полный комплект либо 1500 рублей<br>• накладки бесплатно либо 500 рублей<br>• бесплатная доставка либо 25% скидка на любой комплект<br><br>С днем рождения Nakladon26!!!🎁🥳🍾<br>В честь дня рождения розыгрыш 3х призов от Nakladon26🎁 Участвовать может каждый не имея автомобиля с ассортимента✅<br><br>Нам ровно 2 года и более 10000 тысяч счастливых водителей🥳🍾🤝<br>18 декабря 2024 году стартовал проект накладки мультируль для тех кто хочет добавить себе комфорта не тратя огромные деньги и не заморачиваться с проводами.🔥<br><br>Условия розыгрыша❌<br>1. <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">Сделать репост данной записи на стену и в историю.</mark> 🫂<br>2. <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">Быть подписчиком</mark> 🤝<br>3. <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">Поставить лайк</mark> ♥️<br>4. <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">Написать в комментариях цифру 0 до 365.</mark><br><br>Победителей объявим 2.01.2027📆<br><br>А теперь самое важное призы🎁<br><br>🥇 1 место получает полный комплект либо 1500 рублей.🎉<br><br>🥈 2 место получает накладки бесплатно либо 500 рублей. 🥳<br><br>🥉 3 место получает бесплатную доставку либо 25% скидку на любой комплект.🤝<br><br>⛔️Правила⛔️<br>На стене должно быть не больше 3х конкурсов за последний месяц⛔️<br>Если вы покупали накладки вам достанутся деньги или накладки на выбор.✅<br><br>Так же наши официальные магазины🛍️🛒👇🏻<br><br>ВК; https://vk.ru/nakladon26<br><br>AVITO; https://www.avito.ru/brands/188d8b1f2d1c18e55c45e6a00611f5f0?src=sharing<br><br>OZON; https://ozon.ru/s/nakladon26<br><br>Wildberries; Nakladon https://www.wildberries.ru/seller/350961977<br><br>Так же для связи с менеджером по заказу или проблеме, предложению в Макс, Телеграмм по номеру телефона +7(961)444-48-97</p>
+	                        </div>    
+	                        <div class="bottom"></div>
+	                        <label for="-120926978_1868" class="read-more-button"></label>
+	                    </div>
+	                    <br>
+						<img data-src="https://sun9-50.vkuserphoto.ru/s/v1/ig2/Y2Qbpyf21w3Z2DOj0Rdo-eaI6ncH8JUPb1yvXCJsDDK397_mBs82BbwivyThTjMjejbPibD8azgmeQ4s9XRcHOYr.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1920x2560&from=bu" 
+							 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" 
+							 width="400" 
+							 alt="" 
+							 class="lazy" 
+							 loading="lazy" 
+							 onerror="this.style.display='none'">
+     	            </div>
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="likes"><span class="iconify" data-icon="ph:heart-fill" style="color: #828282;"></span><p>1</p></div>
+	                        <div class="likes"><span class="iconify" data-icon="ph:share-fat-fill" style="color: #828282;"></span><p>1</p></div> 
+	                        <div class="likes"><span class="iconify" data-icon="ph:chat-dots-bold" style="color: #828282;"></span><p>0</p></div> 
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="viewers"><span class="iconify" data-icon="ion:eye-sharp" style="color: #828282;"></span><p>29</p></div>
+	                    </div>
+	                </div>
+	            </div>
+	        </div>
+	        <br>
+	    </div>
+	    
+	    <div class="post theme_услуги_и_скидки city_орехово_зуево " >
+	        <div class="info_middle2" style="--accent-color: #D00903">
+	            <div class="info_middle-left2">
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="tooltipable" data-tooltip="Порядковый номер конкурса">
+	                            <div class="likes">
+	                                <span class="iconify" data-icon="tabler:number" style="color: #2f2f2f;"></span>
+	                                <p>5 </p>
+	                            </div>
+	                        </div>
+	                        <div class="tooltipable" data-tooltip="Тематика конкурса">
+	                            <div class="likes">
+	                                <span class="iconify" data-icon="tabler:category" style="color: #2f2f2f;"></span>
+	                                <p>Услуги и скидки</p>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="tooltipable" data-tooltip="География">
+	                            <div class="viewers">
+	                                <span class="iconify" data-icon="ph:city" style="color: #2f2f2f;"></span>
+	                                <p style="color: #7f7f7f;">орехово-зуево</p>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+	                <div class="line1"></div>
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="profile_post_size">
+	                            <div class="profile_post_pic">
+	                                <a href="https://vk.com/wall-73906565_4841" target="_blank">
+										<img src="https://sun9-61.vkuserphoto.ru/s/v1/ig2/yVzBOsXsSWqdzNUsCCZNhMMBSkjAFTDEUyF9Nv8PXuwJrmnKgXBPRIMgnU88uGn7fpCHakwD4Pylg5J43Jff-ldl.jpg?quality=95&crop=32,63,995,995&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720&ava=1&cs=50x50" alt="Avatar" loading="lazy">
+									</a>
+	                            </div>
+	                            <div class="profile_post_name_status">
+	                                <a href="https://vk.com/wall-73906565_4841" target="_blank">Остеопат орехово-зуево</a>
+	                                <a style="color: #7f7f7f; display: block; margin-top: 4px;" href="https://vk.com/wall-73906565_4841" target="_blank">Создан: 2026-12-18 | Итог: 2026-12-25</a>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="dropdown">
+	                            <div class="viewers">
+	                                <span class="iconify" data-icon="ic:baseline-density-small" style="color: #2f2f2f;"></span>
+	                                <p>0</p>
+	                            </div>
+	                            <div class="dropdown-content">
+	                                <span style="color:#7f7f7f">Нет похожих</span>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>        
+	                <br>
+	                <div class="profile_post_information">
+	                    <div class="block">
+	                        <input type="checkbox" id="-73906565_4841" data-more-checker="read-more" />
+	                        <div class="limiter">
+	                            <p class="post-text"><b>🎁 Призы:</b><br>• гарантированный приз — от 70 до 120% суммарной скидки на несколько визитов<br>• суперприз — сеанс массажа в подарок<br><br>Новогоднее «Колесо призов» снова крутится! 🎄🎡<br><br>Сегодня, в пятницу, 18 декабря, каждый, кто покрутит колесо, получит гарантированный приз — от 70 до 120% суммарной скидки на несколько визитов 🎁<br><br>✨ Крутите и выигрывайте! https://vk.cc/d50qkb<br><br>Как участвовать:<br><br><mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">✅ Подпишитесь на сообщество Центра Вконтакте</mark> — https://vk.ru/osteopat_oz<br><mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">✅ Подпишитесь на канал Центра в MAX</mark> — https://max.ru/channel_OsteopatZaripovaOZ<br><mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">✅ Сделайте репост этой записи на свою страницу ВКонтакте</mark><br><mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">✅ Поделитесь этой же записью в своей истории ВКонтакте</mark><br><br>Когда начнёте розыгрыш, наши чат-боты проверят обе подписки в ВК и MAX. Не пугайтесь их 😊 Они у нас добрые 🤖 и проведут вас по верному пути 👌🏼<br><br>Как воспользоваться скидкой:<br><br>🔸 В январе нужно прийти на один сеанс со скидкой 20%<br>🔸 После январского визита оставшуюся скидку можно использовать до лета — до 10% за сеанс<br>🔸 Остаток скидки можно узнать в чат-боте ВК или MAX либо у администратора Центра<br><br>В конце декабря разыграем суперприз — сеанс массажа в подарок! 🎁 Он достанется одному из участников, получивших скидку на колесе.<br><br><mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">Подпишитесь на наш канал в MAX,</mark> чтобы не пропустить дату розыгрыша суперприза ✨<br>https://max.ru/channel_OsteopatZaripovaOZ<br><br>💫 Центр остеопатической помощи Людмилы Зариповой<br>📍 Орехово-Зуево, ул. Набережная, д. 1<br>📞 +7 905 788-73-32</p>
+	                        </div>    
+	                        <div class="bottom"></div>
+	                        <label for="-73906565_4841" class="read-more-button"></label>
+	                    </div>
+	                    <br>
+						<img data-src="https://sun9-45.vkuserphoto.ru/s/v1/ig2/A2MaUQiWAVoAJqVz68tW5fBDOxKohrskZ611BRzI9z-0oGGAIIBT4Eyvb6rI2SVIMHSMFNvlch-94zOuAkXbcyBprSUt4Q.jpg?quality=95&crop=0,0,1080,1349&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x674,640x799,720x899,1080x1349&from=bu" 
+							 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" 
+							 width="400" 
+							 alt="" 
+							 class="lazy" 
+							 loading="lazy" 
+							 onerror="this.style.display='none'">
+     	            </div>
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="likes"><span class="iconify" data-icon="ph:heart-fill" style="color: #828282;"></span><p>1</p></div>
+	                        <div class="likes"><span class="iconify" data-icon="ph:share-fat-fill" style="color: #828282;"></span><p>1</p></div> 
+	                        <div class="likes"><span class="iconify" data-icon="ph:chat-dots-bold" style="color: #828282;"></span><p>0</p></div> 
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="viewers"><span class="iconify" data-icon="ion:eye-sharp" style="color: #828282;"></span><p>11</p></div>
+	                    </div>
+	                </div>
+	            </div>
+	        </div>
+	        <br>
+	    </div>
+	    
+	    <div class="post theme_книги city_белый likes-contest" data-likes="1">
+	        <div class="info_middle2" style="--accent-color: #D00903">
+	            <div class="info_middle-left2">
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="tooltipable" data-tooltip="Порядковый номер конкурса">
+	                            <div class="likes">
+	                                <span class="iconify" data-icon="tabler:number" style="color: #2f2f2f;"></span>
+	                                <p>6 </p>
+	                            </div>
+	                        </div>
+	                        <div class="tooltipable" data-tooltip="Тематика конкурса">
+	                            <div class="likes">
+	                                <span class="iconify" data-icon="tabler:category" style="color: #2f2f2f;"></span>
+	                                <p>Книги</p>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="tooltipable" data-tooltip="География">
+	                            <div class="viewers">
+	                                <span class="iconify" data-icon="ph:city" style="color: #2f2f2f;"></span>
+	                                <p style="color: #7f7f7f;">белый</p>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+	                <div class="line1"></div>
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="profile_post_size">
+	                            <div class="profile_post_pic">
+	                                <a href="https://vk.com/wall-241392691_578" target="_blank">
+										<img src="https://sun9-81.vkuserphoto.ru/s/v1/ig2/0z56Zkr1hA4c2UudPYF5aeyNQ79zM1We9KSWbVh43Ffd_Ajkr3e7WkJNY6d9opm-YZSIyCdKNrhXftHfrdDngyyP.jpg?as=50x50%2C32x32%2C48x48&crop=0%2C0%2C1254%2C1254&quality=95" alt="Avatar" loading="lazy">
+									</a>
+	                            </div>
+	                            <div class="profile_post_name_status">
+	                                <a href="https://vk.com/wall-241392691_578" target="_blank">Angelium | realm of angels</a>
+	                                <a style="color: #7f7f7f; display: block; margin-top: 4px;" href="https://vk.com/wall-241392691_578" target="_blank">Создан: 2026-12-18 | Итог: 2027-01-10</a>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="dropdown">
+	                            <div class="viewers">
+	                                <span class="iconify" data-icon="ic:baseline-density-small" style="color: #2f2f2f;"></span>
+	                                <p>0</p>
+	                            </div>
+	                            <div class="dropdown-content">
+	                                <span style="color:#7f7f7f">Нет похожих</span>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>        
+	                <br>
+	                <div class="profile_post_information">
+	                    <div class="block">
+	                        <input type="checkbox" id="-241392691_578" data-more-checker="read-more" />
+	                        <div class="limiter">
+	                            <p class="post-text"><b>🎁 Призы:</b><br>• несколько паков стикеров самоклеек<br>• наклейка А4 (любое изображение из сообщества)<br>• бонус<br><br>Ангелочки привеет. У меня события, нас теперь больше 1000. И в честь такого события я решил устроить небольшой розыгрыш, думаю некоторых заинтересует немного. <br><br>***************************************************************<br>Приз: несколько паков стикеров самоклеек, наклейка А4 (любое изображение из сообщества), + бонус. <br><br>****************************************************************<br><br>Условия участия простенькое: <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">Быть участником сообщества, лайк и комментарий под данным постом.</mark> <br><br>****************************************************************<br><br>Результаты будут подведены 10.01.27</p>
+	                        </div>    
+	                        <div class="bottom"></div>
+	                        <label for="-241392691_578" class="read-more-button"></label>
+	                    </div>
+	                    <br>
+						<img data-src="https://sun9-55.vkuserphoto.ru/s/v1/ig2/2Ds-hvCoEXe1zFGFgM2djHtBWFuXZsXbyseEYIAmDfR1ehu9Vg1PKlkRYhDG4CgA2BSNJGzJzcvlS7l6e3IjyP_Lf8-PCQ.jpg?quality=95&crop=0,0,1672,941&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x270,540x304,640x360,720x405,1080x608,1280x720,1440x810,1672x941&from=bu" 
+							 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" 
+							 width="400" 
+							 alt="" 
+							 class="lazy" 
+							 loading="lazy" 
+							 onerror="this.style.display='none'">
+     	            </div>
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="likes"><span class="iconify" data-icon="ph:heart-fill" style="color: #828282;"></span><p>1</p></div>
+	                        <div class="likes"><span class="iconify" data-icon="ph:share-fat-fill" style="color: #828282;"></span><p>0</p></div> 
+	                        <div class="likes"><span class="iconify" data-icon="ph:chat-dots-bold" style="color: #828282;"></span><p>0</p></div> 
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="viewers"><span class="iconify" data-icon="ion:eye-sharp" style="color: #828282;"></span><p>21</p></div>
+	                    </div>
+	                </div>
+	            </div>
+	        </div>
+	        <br>
+	    </div>
+	    
+	    <div class="post theme_деньги_и_сертификаты city_томск " >
+	        <div class="info_middle2" style="--accent-color: #D00903">
+	            <div class="info_middle-left2">
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="tooltipable" data-tooltip="Порядковый номер конкурса">
+	                            <div class="likes">
+	                                <span class="iconify" data-icon="tabler:number" style="color: #2f2f2f;"></span>
+	                                <p>7 </p>
+	                            </div>
+	                        </div>
+	                        <div class="tooltipable" data-tooltip="Тематика конкурса">
+	                            <div class="likes">
+	                                <span class="iconify" data-icon="tabler:category" style="color: #2f2f2f;"></span>
+	                                <p>Деньги и сертификаты</p>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="tooltipable" data-tooltip="География">
+	                            <div class="viewers">
+	                                <span class="iconify" data-icon="ph:city" style="color: #2f2f2f;"></span>
+	                                <p style="color: #7f7f7f;">томск</p>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+	                <div class="line1"></div>
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="profile_post_size">
+	                            <div class="profile_post_pic">
+	                                <a href="https://vk.com/wall-243647560_136" target="_blank">
+										<img src="https://sun9-54.vkuserphoto.ru/s/v1/ig2/qg8x3dGrjPMch_y9-gnMborWPMMN2eRa4nG8FCDi33IVXpJgEPutHaU3jCXtieddvs5andZMFd4R54R38oxHXmYT.jpg?as=50x50%2C32x32%2C48x48&crop=0%2C0%2C640%2C640&quality=95" alt="Avatar" loading="lazy">
+									</a>
+	                            </div>
+	                            <div class="profile_post_name_status">
+	                                <a href="https://vk.com/wall-243647560_136" target="_blank">Lamm1k</a>
+	                                <a style="color: #7f7f7f; display: block; margin-top: 4px;" href="https://vk.com/wall-243647560_136" target="_blank">Создан: 2026-12-18 | Итог: 2026-12-19</a>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="dropdown">
+	                            <div class="viewers">
+	                                <span class="iconify" data-icon="ic:baseline-density-small" style="color: #2f2f2f;"></span>
+	                                <p>0</p>
+	                            </div>
+	                            <div class="dropdown-content">
+	                                <span style="color:#7f7f7f">Нет похожих</span>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>        
+	                <br>
+	                <div class="profile_post_information">
+	                    <div class="block">
+	                        <input type="checkbox" id="-243647560_136" data-more-checker="read-more" />
+	                        <div class="limiter">
+	                            <p class="post-text"><b>🎁 Призы:</b><br>• 10 000 фрибет<br>• 2 000 фрибет<br>• 1 000 фрибет<br>• подписка на мой закрытый канал<br><br>❤️ КАЖДЫЙ ДЕНЬ — НОВЫЙ РОЗЫГРЫШ И НОВЫЕ ПОБЕДИТЕЛИ!<br><br>Мы ежедневно разыгрываем призы❤️<br>ГЛАВНЫЙ ПРИЗ — 10 000 фрибет❤️<br>Чтобы участвовать, <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">подпишись на</mark> каналы ниже и нажми «Участвовать» 👇<br><br>🏆 Призы дня:<br>❤️ 10 000 фрибет (https://betboom.ru/link/XJ87Dh/)<br>❤️ 2 000 фрибет<br>❤️ 2 000 фрибет<br>❤️ 1 000 фрибет<br>❤️ 1 000 фрибет<br>❤️ — ❤️❤️ — подписка на мой закрытый канал💬<br><br>❗Обязательно <mark style="background-color:#fff3b0;padding:1px 3px;border-radius:3px;">подпишись на:</mark><br>1️⃣CIS BATTLE (https://t.me/CISbattle)  🌟2️⃣Lamm1k (https://t.me/lamm1ktg) 🔥<br><br>❤️ Итоги - 19 ДЕКАБРЯ в КОНЦЕ ИГРОВОГО ДНЯ прямом эфире (https://www.twitch.tv/cisdota2)!<br><br>Участвуй сегодня — и возвращайся завтра: розыгрыш проходит каждый день!</p>
+	                        </div>    
+	                        <div class="bottom"></div>
+	                        <label for="-243647560_136" class="read-more-button"></label>
+	                    </div>
+	                    <br>
+						<img data-src="https://sun9-68.vkuserphoto.ru/s/v1/ig2/u2P66X-SDyXYsELcCag9udQ4w-pOwyAs4EhKvi32AoTiYPNMx-oAayEk3HhzR4n1UV1nqNwvzY2Xy_u4mhKgkYtw.jpg?quality=96&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1254x1254&from=bu" 
+							 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" 
+							 width="400" 
+							 alt="" 
+							 class="lazy" 
+							 loading="lazy" 
+							 onerror="this.style.display='none'">
+     	            </div>
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="likes"><span class="iconify" data-icon="ph:heart-fill" style="color: #828282;"></span><p>0</p></div>
+	                        <div class="likes"><span class="iconify" data-icon="ph:share-fat-fill" style="color: #828282;"></span><p>0</p></div> 
+	                        <div class="likes"><span class="iconify" data-icon="ph:chat-dots-bold" style="color: #828282;"></span><p>0</p></div> 
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="viewers"><span class="iconify" data-icon="ion:eye-sharp" style="color: #828282;"></span><p>1</p></div>
+	                    </div>
+	                </div>
+	            </div>
+	        </div>
+	        <br>
+	    </div>
+	    
+	    <div class="post theme_услуги_и_скидки  " >
+	        <div class="info_middle2" style="--accent-color: #D00903">
+	            <div class="info_middle-left2">
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="tooltipable" data-tooltip="Порядковый номер конкурса">
+	                            <div class="likes">
+	                                <span class="iconify" data-icon="tabler:number" style="color: #2f2f2f;"></span>
+	                                <p>8 </p>
+	                            </div>
+	                        </div>
+	                        <div class="tooltipable" data-tooltip="Тематика конкурса">
+	                            <div class="likes">
+	                                <span class="iconify" data-icon="tabler:category" style="color: #2f2f2f;"></span>
+	                                <p>Услуги и скидки</p>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="tooltipable" data-tooltip="География">
+	                            <div class="viewers">
+	                                <span class="iconify" data-icon="ph:city" style="color: #2f2f2f;"></span>
+	                                <p style="color: #7f7f7f;"></p>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+	                <div class="line1"></div>
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="profile_post_size">
+	                            <div class="profile_post_pic">
+	                                <a href="https://vk.com/wall367061973_2249" target="_blank">
+										<img src="https://sun9-48.vkuserphoto.ru/s/v1/ig2/N17VmXaKVNQjjXcLA1yzwlaAAhW6e7JUpK29KGy2tP-Szey6iG6XuDT3fQkbtSu2c_Kpcb5zGfI8o6slr_1saGxY.jpg?quality=95&crop=148,245,588,588&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540&ava=1&cs=50x50" alt="Avatar" loading="lazy">
+									</a>
+	                            </div>
+	                            <div class="profile_post_name_status">
+	                                <a href="https://vk.com/wall367061973_2249" target="_blank">Мария елисеева</a>
+	                                <a style="color: #7f7f7f; display: block; margin-top: 4px;" href="https://vk.com/wall367061973_2249" target="_blank">Создан: 2026-12-18 | Итог: Не найдено</a>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="dropdown">
+	                            <div class="viewers">
+	                                <span class="iconify" data-icon="ic:baseline-density-small" style="color: #2f2f2f;"></span>
+	                                <p>0</p>
+	                            </div>
+	                            <div class="dropdown-content">
+	                                <span style="color:#7f7f7f">Нет похожих</span>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>        
+	                <br>
+	                <div class="profile_post_information">
+	                    <div class="block">
+	                        <input type="checkbox" id="367061973_2249" data-more-checker="read-more" />
+	                        <div class="limiter">
+	                            <p class="post-text"><b>🎁 Призы:</b><br>• репосты<br>• репосты + закреп на 24 часа<br>• 5 репостов пакетом<br><br>📌 ПЛАТНЫЕ РЕПОСТЫ С МОЕЙ СТРАНИЦЫ<br><br>🎉 30000 подписчиков <br><br>▸ Репост — 50 ₽ (на 3 дня) <br>▸ Репост + закреп на 24 часа — 100 ₽ (на 3 дня) <br>▸ 5 репостов пакетом — 400 ₽ (на 3 дня) <br><br>Охват честный: отчёт скрином после размещения.<br>💵 Оплата через VK Donat. <br>🎀 Выход поста — в течении пяти минут после оплаты.<br><br>📩 Заказ: сообщение в личку со словом «РЕПОСТ».</p>
+	                        </div>    
+	                        <div class="bottom"></div>
+	                        <label for="367061973_2249" class="read-more-button"></label>
+	                    </div>
+	                    <br>
+						<img data-src="" 
+							 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" 
+							 width="400" 
+							 alt="" 
+							 class="lazy" 
+							 loading="lazy" 
+							 onerror="this.style.display='none'">
+     	            </div>
+	                <div class="profile_rating">
+	                    <div class="profile_rating_left">
+	                        <div class="likes"><span class="iconify" data-icon="ph:heart-fill" style="color: #828282;"></span><p>0</p></div>
+	                        <div class="likes"><span class="iconify" data-icon="ph:share-fat-fill" style="color: #828282;"></span><p>0</p></div> 
+	                        <div class="likes"><span class="iconify" data-icon="ph:chat-dots-bold" style="color: #828282;"></span><p>0</p></div> 
+	                    </div>
+	                    <div class="profile_rating_right">
+	                        <div class="viewers"><span class="iconify" data-icon="ion:eye-sharp" style="color: #828282;"></span><p>0</p></div>
+	                    </div>
+	                </div>
+	            </div>
+	        </div>
+	        <br>
+	    </div>
+	    
+	            </div>
+	        </div>
+	    </div>
+
+	    <button id="scroll-to-top" title="Наверх">↑</button>
+
+	    <script>
+	$(document).ready(function() {
+	    const observer = new IntersectionObserver((entries, observer) => {
+	        entries.forEach(entry => {
+	            if (entry.isIntersecting) {
+	                const img = entry.target;
+	                img.src = img.getAttribute('data-src');
+	                observer.unobserve(img);
+	            }
+	        });
+	    }, { rootMargin: '0px 0px 2000px 0px' });
+	    $('.lazy').each(function() { observer.observe(this); });
+
+	    function applyFilters() {
+	        let activeThemes = [];
+	        $('.btn[data-filter^="theme_"].active').each(function() {
+	            activeThemes.push($(this).data('filter'));
+	        });
+
+	        let selectedCity = $('#city-select').find(':selected').data('filter');
+	        let hasCityFilter = selectedCity && selectedCity !== 'city_all';
+
+	        let repostFilter = $('.repost-filter-btn.active').data('repost-filter');
+	        let hasRepostFilter = repostFilter && repostFilter !== 'all';
+
+	        if (activeThemes.length === 0 && !hasCityFilter && !hasRepostFilter) {
+	            $('.post').removeClass('show');
+	            $(document).trigger('filterChanged');
+	            return;
+	        }
+
+	        $('.post').each(function() {
+	            let post = $(this);
+	            let show = true;
+
+	            if (activeThemes.length > 0) {
+	                let themeMatch = false;
+	                for (let i = 0; i < activeThemes.length; i++) {
+	                    if (post.hasClass(activeThemes[i])) {
+	                        themeMatch = true;
+	                        break;
+	                    }
+	                }
+	                if (!themeMatch) show = false;
+	            }
+
+	            if (hasCityFilter) {
+	                if (!post.hasClass(selectedCity)) {
+	                    show = false;
+	                }
+	            }
+
+	            if (repostFilter === 'no') {
+	                if (post.attr('data-likes') !== '1') {
+	                    show = false;
+	                }
+	            } else if (repostFilter === 'yes') {
+	                if (post.attr('data-likes') === '1') {
+	                    show = false;
+	                }
+	            }
+
+	            if (show) {
+	                post.addClass('show');
+	            } else {
+	                post.removeClass('show');
+	            }
+	        });
+
+	        $(document).trigger('filterChanged');
+	    }
+
+	    $('.repost-filter-btn').click(function() {
+	        $('.repost-filter-btn').removeClass('active').find('.check-icon').text('☐');
+	        $(this).addClass('active').find('.check-icon').text('☑');
+	        applyFilters();
+	    });
+
+	    $('.btn[data-filter^="theme_"]').click(function() {
+	        $(this).toggleClass('active');
+	        applyFilters();
+	    });
+
+	    $('#city-select').on('change', function() {
+	        applyFilters();
+	    });
+
+	    $('#reset-filters-btn').click(function() {
+	        $('.btn[data-filter^="theme_"].active').removeClass('active');
+	        $('#city-select').val($('#city-select option:first').val());
+	        $('.repost-filter-btn').removeClass('active').find('.check-icon').text('☐');
+	        $('.repost-filter-btn[data-repost-filter="all"]').addClass('active').find('.check-icon').text('☑');
+	        applyFilters();
+	    });
+
+	    applyFilters();
+
+	    const scrollToTopBtn = $('#scroll-to-top');
+	    $(window).on('scroll', function() {
+	        if ($(this).scrollTop() > 300) {
+	            scrollToTopBtn.addClass('visible');
+	        } else {
+	            scrollToTopBtn.removeClass('visible');
+	        }
+	    });
+
+	    scrollToTopBtn.click(function() {
+	        $('html, body').animate({ scrollTop: 0 }, 400);
+	    });
+	});
+
+	$(document).ready(function() {
+	    const searchInput = $('#search-input');
+	    const searchResults = $('#search-results');
+	    const limiterData = {};
+	    $('.post').each(function() {
+	        const post = $(this);
+	        const id = post.attr('id') || Math.random().toString(36).substr(2, 9);
+	        post.attr('data-id', id);
+	        const limiter = post.find('.limiter');
+	        limiterData[id] = { html: limiter.html(), text: limiter.text().toLowerCase().replace(/\s+/g, ' ') };
+	    });
+
+	    const restoreOriginalState = function() {
+	        $('.post').each(function() { 
+	            const id = $(this).attr('data-id');
+	            if (limiterData[id]) {
+	                $(this).find('.limiter').html(limiterData[id].html); 
+	            }
+	        });
+	    };
+
+	    const isFuzzyMatch = function(textWord, searchWord) {
+	        if (searchWord.length <= 3) return textWord === searchWord;
+	        let matches = 0;
+	        const minLength = Math.min(textWord.length, searchWord.length);
+	        for (let i = 0; i < minLength; i++) { if (textWord[i] === searchWord[i]) matches++; }
+	        return (matches / searchWord.length) >= 0.9;
+	    };
+
+	    const containsAllWords = function(text, searchWords) {
+	        const textWords = text.split(/[\s\-.,;!?]+/);
+	        return searchWords.every(searchWord => text.includes(searchWord) || textWords.some(textWord => isFuzzyMatch(textWord, searchWord)));
+	    };
+
+	    const highlightMatches = function(post, searchWords) {
+	        const id = post.attr('data-id');
+	        if (!limiterData[id]) return;
+	        const limiter = post.find('.limiter');
+	        limiter.html(limiterData[id].html);
+	        const walker = document.createTreeWalker(limiter.get(0), NodeFilter.SHOW_TEXT, null, false);
+	        const textNodes = [];
+	        while (walker.nextNode()) textNodes.push(walker.currentNode);
+	        textNodes.forEach(node => {
+	            const words = node.nodeValue.split(/([\s\-.,;!?]+)/);
+	            const fragment = document.createDocumentFragment();
+	            words.forEach(word => {
+	                if (!word || /^[\s\-.,;!?]+$/.test(word)) { fragment.appendChild(document.createTextNode(word)); return; }
+	                const lowerWord = word.toLowerCase();
+	                let shouldHighlight = searchWords.some(sw => lowerWord === sw || (sw.length > 3 && isFuzzyMatch(lowerWord, sw)));
+	                if (shouldHighlight) {
+	                    const span = document.createElement('span');
+	                    span.className = 'highlight'; span.textContent = word; fragment.appendChild(span);
+	                } else { fragment.appendChild(document.createTextNode(word)); }
+	            });
+	            node.parentNode.replaceChild(fragment, node);
+	        });
+	    };
+
+	    const performSearch = function() {
+	        const searchTerm = searchInput.val().trim().toLowerCase();
+	        if (searchTerm === '') { searchResults.text(''); restoreOriginalState(); $('.post.show').show(); return; }
+	        const searchWords = searchTerm.split(/[\s\-.,;!?]+/).filter(w => w.length > 0);
+	        let foundCount = 0;
+	        $('.post.show').each(function() {
+	            const id = $(this).attr('data-id');
+	            if (limiterData[id] && containsAllWords(limiterData[id].text, searchWords)) { 
+	                highlightMatches($(this), searchWords); $(this).show(); foundCount++; 
+	            } else { $(this).hide(); }
+	        });
+	        searchResults.text(foundCount > 0 ? `Найдено постов: ${foundCount}` : 'Ничего не найдено');
+	    };
+
+	    searchInput.on('keyup', function(e) { if (e.key === 'Enter') performSearch(); });
+	    let searchTimeout;
+	    searchInput.on('input', function() { clearTimeout(searchTimeout); searchTimeout = setTimeout(performSearch, 300); });
+	    $(document).on('filterChanged', performSearch);
+	});
+	</script>
+	</body>
+	</html>
+	
